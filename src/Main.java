@@ -105,13 +105,14 @@ public class Main {
     for (int i = 1; i <= number; i++) {
       System.out.println(i);
     }
+    System.out.println(GREEN + "Done!!" + RESET);
   }
 
   private static void evenOrOdd(Scanner scanner) {
     System.out.print("Enter a number: ");
     int number = getNumber(scanner);
     String result = number % 2 == 0 ? "EVEN" : "ODD";
-    System.out.println("The Number is: " + result);
+    System.out.println(GREEN + "The Number is: " + result + RESET);
   }
 
   private static void addTwoNumbers(Scanner scanner) {
@@ -120,7 +121,7 @@ public class Main {
     int first = getNumber(scanner);
     System.out.print("Enter the second number: ");
     int second = getNumber(scanner);
-    System.out.printf("Result: %s \n", first + second);
+    System.out.printf(GREEN + "Result: %s \n" + RESET, first + second);
   }
 
   public static void showMenu() {
@@ -144,7 +145,10 @@ public class Main {
     System.out.print(YELLOW + "Enter your choice: " + RESET);
   }
 
-  public static void invalidInputError(Scanner scanner) {
+  // Private because this is implemnetation detail and is not
+  // part of our public api
+  // we don't want users/outside classes to have access to this
+  private static void invalidInputError(Scanner scanner) {
     // Exits on an error and close the scanner stream
     // and sets the error code to an integer (non zero)
     // to indicate an error
@@ -162,6 +166,9 @@ public class Main {
     System.exit(SUCCESS);
   }
 
+  // Private because this is implemnetation detail and is not
+  // part of our public api
+  // We don't want users/outside classes to have access to this
   private static int getNumber(Scanner scanner) {
     // it gets a number from stdin and handles any invalid
     // input error that gets thrown
