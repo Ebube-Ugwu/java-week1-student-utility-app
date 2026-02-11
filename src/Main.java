@@ -51,13 +51,15 @@ public class Main {
   }
 
   private static void displayDayOfWeek(Scanner scanner) {
-    // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'displayDayOfWeek'");
   }
 
   private static void printOneToN(Scanner scanner) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'printOneToN'");
+    System.out.println("Enter a number: ");
+    int number = getNumber(scanner);
+    for (int i = 1; i <= number; i++) {
+      System.out.println(i);
+    }
   }
 
   private static void evenOrOdd(Scanner scanner) {
