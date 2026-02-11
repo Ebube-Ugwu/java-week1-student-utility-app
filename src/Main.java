@@ -8,41 +8,71 @@ public class Main {
   public static void main(String[] args) {
     showMenu();
     var scanner = new Scanner(System.in);
-    int choice;
+    int choice = 0;
     try {
       choice = scanner.nextInt();
     } catch (InputMismatchException e) {
       invalidInputError();
     }
     switch (choice) {
-      case 1: addTwoNumbers(scanner) break;
+      case 1:
+        addTwoNumbers(scanner);
+        break;
 
-      case 2: evenOrOdd() break;
+      case 2:
+        evenOrOdd(scanner);
+        break;
 
-      case 3: printOneToN() break;
+      case 3:
+        printOneToN(scanner);
+        break;
 
-      case 4: displayDayOfWeek() break;
+      case 4:
+        displayDayOfWeek(scanner);
+        break;
 
-      case 5: cleanExit(); break;
+      case 5:
+        cleanExit();
+        break;
 
-      default: invalidInputError(); break;
+      default:
+        invalidInputError();
+        break;
     }
+  }
+
+  private static void displayDayOfWeek(Scanner scanner) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'displayDayOfWeek'");
+  }
+
+  private static void printOneToN(Scanner scanner) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'printOneToN'");
+  }
+
+  private static void evenOrOdd(Scanner scanner) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'evenOrOdd'");
   }
 
   private static void addTwoNumbers(Scanner scanner) {
     System.out.println("Enter the first number: ");
+    int first = 0;
     try {
-      int first = scanner.nextInt();
+      first = scanner.nextInt();
     } catch (InputMismatchException e) {
       invalidInputError();
     }
 
-    System.out.println("Enter the first number: ");
+    System.out.println("Enter the second number: ");
+    int second = 0;
     try {
-      int first = scanner.nextInt();
+      second = scanner.nextInt();
     } catch (InputMismatchException e) {
       invalidInputError();
     }
+    System.out.printf("Result: %s \n", first + second);
   }
 
   public static void showMenu() {
