@@ -51,11 +51,46 @@ public class Main {
   }
 
   private static void displayDayOfWeek(Scanner scanner) {
-    throw new UnsupportedOperationException("Unimplemented method 'displayDayOfWeek'");
+    System.out.print("Enter a number between 1-7: ");
+    int day = getNumber(scanner);
+
+    switch (day) {
+      case 1:
+        System.out.println("Monday");
+        break;
+
+      case 2:
+        System.out.println("Tuesday");
+        break;
+
+      case 3:
+        System.out.println("Wednesday");
+        break;
+
+      case 4:
+        System.out.println("Thursday");
+        break;
+
+      case 5:
+        System.out.println("Friday");
+        break;
+
+      case 6:
+        System.out.println("Saturday");
+        break;
+
+      case 7:
+        System.out.println("Sunday");
+        break;
+
+      default:
+        System.out.println("Invalid day: " + Integer.toString(day));
+        break;
+    }
   }
 
   private static void printOneToN(Scanner scanner) {
-    System.out.println("Enter a number: ");
+    System.out.print("Enter a number: ");
     int number = getNumber(scanner);
     for (int i = 1; i <= number; i++) {
       System.out.println(i);
@@ -63,7 +98,7 @@ public class Main {
   }
 
   private static void evenOrOdd(Scanner scanner) {
-    System.out.println("Enter a number: ");
+    System.out.print("Enter a number: ");
     int number = getNumber(scanner);
     String result = number % 2 == 0 ? "EVEN" : "ODD";
     System.out.println("The Number is: " + result);
@@ -71,9 +106,9 @@ public class Main {
 
   private static void addTwoNumbers(Scanner scanner) {
     // Very clean and readable :)
-    System.out.println("Enter the first number: ");
+    System.out.print("Enter the first number: ");
     int first = getNumber(scanner);
-    System.out.println("Enter the second number: ");
+    System.out.print("Enter the second number: ");
     int second = getNumber(scanner);
     System.out.printf("Result: %s \n", first + second);
   }
