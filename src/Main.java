@@ -2,19 +2,26 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
+  // All fields are static to enable them to be used
+  // within all the staic methods
+  // They are all private to Enforce Encapsulation
   private static int ERR = 1;
   private static int SUCCESS = 0;
 
+  // We initialize a scanner object passing the standard input
+  // stream as an argument opening up a constant data stream
+  private static Scanner scanner = new Scanner(System.in);
+
   public static void main(String[] args) {
+    // We begin by calling the show menu method
     showMenu();
-    var scanner = new Scanner(System.in);
-    int choice = 0;
-    try {
-      choice = scanner.nextInt();
-    } catch (InputMismatchException e) {
-      invalidInputError();
-    }
+
+    int choice = getNumber(scanner);
     switch (choice) {
+      // NOTICE: the scanner variable holds a reference and thus
+      // is passed by reference i.e only the pointer to the object
+      // gets copied, making things memory efficient
+      // (We only need to initialize the scanner object once)
       case 1:
         addTwoNumbers(scanner);
         break;
@@ -32,13 +39,15 @@ public class Main {
         break;
 
       case 5:
-        cleanExit();
+        cleanExit(scanner);
         break;
 
+      // Catches all other numbers and input not supported by the app
       default:
-        invalidInputError();
+        invalidInputError(scanner);
         break;
     }
+    cleanExit(scanner);
   }
 
   private static void displayDayOfWeek(Scanner scanner) {
@@ -52,26 +61,18 @@ public class Main {
   }
 
   private static void evenOrOdd(Scanner scanner) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'evenOrOdd'");
+    System.out.println("Enter a number: ");
+    int number = getNumber(scanner);
+    String result = number % 2 == 0 ? "EVEN" : "ODD";
+    System.out.println("The Number is: " + result);
   }
 
   private static void addTwoNumbers(Scanner scanner) {
+    // Very clean and readable :)
     System.out.println("Enter the first number: ");
-    int first = 0;
-    try {
-      first = scanner.nextInt();
-    } catch (InputMismatchException e) {
-      invalidInputError();
-    }
-
+    int first = getNumber(scanner);
     System.out.println("Enter the second number: ");
-    int second = 0;
-    try {
-      second = scanner.nextInt();
-    } catch (InputMismatchException e) {
-      invalidInputError();
-    }
+    int second = getNumber(scanner);
     System.out.printf("Result: %s \n", first + second);
   }
 
@@ -83,18 +84,37 @@ public class Main {
         3. Print numbers from 1 to N
         4. Display day of the week
         5. Exit
-              """);
-    System.out.print("Enter your choic: ");
+        """);
+    System.out.print("Enter your choice: ");
   }
 
-  public static void invalidInputError() {
+  public static void invalidInputError(Scanner scanner) {
+    // Exits on an error and close the scanner stream
+    // and sets the error code to an integer (non zero)
+    // to indicate an error
     System.out.println("utility-app: Please enter a valid number");
+    scanner.close();
     System.exit(ERR);
   }
 
-  public static void cleanExit() {
+  public static void cleanExit(Scanner scanner) {
     System.out.println("Goodbye!!");
     System.out.println("Remember to dring plenty of water");
+
+    // We close the canner resource to avoid a memory leak
+    scanner.close();
     System.exit(SUCCESS);
+  }
+
+  private static int getNumber(Scanner scanner) {
+    // it gets a number from stdin and handles any invalid
+    // input error that gets thrown
+    int number = 0;
+    try {
+      number = scanner.nextInt();
+    } catch (InputMismatchException e) {
+      invalidInputError(scanner);
+    }
+    return number;
   }
 }
