@@ -5,49 +5,59 @@ public class Main {
   // All fields are static to enable them to be used
   // within all the staic methods
   // They are all private to Enforce Encapsulation
-  private static int ERR = 1;
-  private static int SUCCESS = 0;
+  // They are final to enforce immutability
+  private static final int ERR = 1;
+  private static final int SUCCESS = 0;
+
+  // Ansci Escape codes for coloring
+  private static final String RESET = "\u001B[0m";
+  private static final String RED = "\u001B[31m";
+  private static final String GREEN = "\u001B[32m";
+  private static final String YELLOW = "\u001B[33m";
 
   // We initialize a scanner object passing the standard input
   // stream as an argument opening up a constant data stream
   private static Scanner scanner = new Scanner(System.in);
 
   public static void main(String[] args) {
-    // We begin by calling the show menu method
-    showMenu();
+    // Game/App loop
+    while (true) {
 
-    int choice = getNumber(scanner);
-    switch (choice) {
-      // NOTICE: the scanner variable holds a reference and thus
-      // is passed by reference i.e only the pointer to the object
-      // gets copied, making things memory efficient
-      // (We only need to initialize the scanner object once)
-      case 1:
-        addTwoNumbers(scanner);
-        break;
+      // We begin by calling the show menu method
+      showMenu();
 
-      case 2:
-        evenOrOdd(scanner);
-        break;
+      int choice = getNumber(scanner);
+      switch (choice) {
+        // NOTICE: the scanner variable holds a reference and thus
+        // is passed by reference i.e only the pointer to the object
+        // gets copied, making things memory efficient
+        // (We only need to initialize the scanner object once)
+        case 1:
+          addTwoNumbers(scanner);
+          break;
 
-      case 3:
-        printOneToN(scanner);
-        break;
+        case 2:
+          evenOrOdd(scanner);
+          break;
 
-      case 4:
-        displayDayOfWeek(scanner);
-        break;
+        case 3:
+          printOneToN(scanner);
+          break;
 
-      case 5:
-        cleanExit(scanner);
-        break;
+        case 4:
+          displayDayOfWeek(scanner);
+          break;
 
-      // Catches all other numbers and input not supported by the app
-      default:
-        invalidInputError(scanner);
-        break;
+        case 5:
+          cleanExit(scanner);
+          break;
+
+        // Catches all other numbers and input not supported by the app
+        default:
+          invalidInputError(scanner);
+          break;
+      }
     }
-    cleanExit(scanner);
   }
 
   private static void displayDayOfWeek(Scanner scanner) {
@@ -114,29 +124,38 @@ public class Main {
   }
 
   public static void showMenu() {
-    System.out.println("""
-        ==== STUDENT UTILITY APP ====
-        1. Add two numbers
-        2. Check if a number is EVEN or ODD
-        3. Print numbers from 1 to N
-        4. Display day of the week
-        5. Exit
-        """);
-    System.out.print("Enter your choice: ");
+    // we concatenate the color escape code at the beginning to change
+    // the default terminal color, then reset it at the end by
+    // concatenating the RESET ansi code
+    System.out.println(
+        YELLOW + """
+
+
+            ==== STUDENT UTILITY APP ====\n""" + RESET +
+            """
+                1. Add two numbers
+                2. Check if a number is EVEN or ODD
+                3. Print numbers from 1 to N
+                4. Display day of the week
+                5. Exit
+
+                """);
+
+    System.out.print(YELLOW + "Enter your choice: " + RESET);
   }
 
   public static void invalidInputError(Scanner scanner) {
     // Exits on an error and close the scanner stream
     // and sets the error code to an integer (non zero)
     // to indicate an error
-    System.out.println("utility-app: Please enter a valid number");
+    System.out.println("utility-app:  " + RED + "Please enter a valid number" + RESET);
     scanner.close();
     System.exit(ERR);
   }
 
   public static void cleanExit(Scanner scanner) {
-    System.out.println("Goodbye!!");
-    System.out.println("Remember to dring plenty of water");
+    System.out.println(GREEN + "Goodbye!!");
+    System.out.println("Remember to dring plenty of water" + RESET);
 
     // We close the canner resource to avoid a memory leak
     scanner.close();
